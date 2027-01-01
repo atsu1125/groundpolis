@@ -5,13 +5,11 @@
 		<button @click="rename()" class="_button">
 			<Fa :icon="faPencilAlt"/>
 		</button>
-		<button @click="add()" class="_button">
-			<Fa :icon="faPlus"/>
-		</button>
 	</template>
 
 	<section class="ilrvjyvi">
 		<XBlocks class="children" v-model:value="value.children" :hpml="hpml"/>
+		<MkButton rounded class="add" @click="add()"><Fa :icon="faPlus"/></MkButton>
 	</section>
 </XContainer>
 </template>
@@ -23,11 +21,13 @@ import { faPlus, faPencilAlt } from '@fortawesome/free-solid-svg-icons';
 import { faStickyNote } from '@fortawesome/free-regular-svg-icons';
 import XContainer from '../page-editor.container.vue';
 import * as os from '@/os';
+import MkButton from '@/components/ui/button.vue';
 
 export default defineComponent({
 	components: {
 		XContainer,
 		XBlocks: defineAsyncComponent(() => import('../page-editor.blocks.vue')),
+		MkButton,
 	},
 
 	inject: ['getPageBlockList'],
@@ -93,7 +93,15 @@ export default defineComponent({
 <style lang="scss" scoped>
 .ilrvjyvi {
 	> .children {
-		padding: 16px;
+		margin: 16px;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	> .add {
+		margin: 16px auto;
 	}
 }
 </style>
