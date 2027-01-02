@@ -943,6 +943,7 @@ showTickerSoftwareName: "インスタンスティッカーにソフトウェア�
 preferTickerSoftwareColor: "インスタンスティッカーにソフトウェアカラーを採用して表示する"
 typeToConfirm: "この操作を行うには {x} と入力してください"
 rateLimitExceeded: "レート制限を超えました"
+info: "情報"
 
 _template:
   edit: "定型文を編集…"

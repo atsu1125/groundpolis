@@ -23,6 +23,7 @@
 				<span class="punished" v-if="user.isSilenced"><Fa :icon="faMicrophoneSlash"/></span>
 				<span class="punished" v-if="user.isSuspended"><Fa :icon="faSnowflake"/></span>
 			</div>
+			<FormLink :to="userPage(user)">{{ $ts.profile }}</FormLink>
 		</div>
 		<div class="_section">
 			<div class="_content">
@@ -39,7 +40,7 @@
 				<MkButton full v-if="user.host != null" @click="updateRemoteUser"><Fa :icon="faSync"/> {{ $ts.updateRemoteUser }}</MkButton>
 				<MkButton full @click="resetPassword" :disabled="(user.isModerator && !$i.isAdmin) || user.isAdmin"><Fa :icon="faKey"/> {{ $ts.resetPassword }}</MkButton>
 				<MkButton full @click="deleteAllFiles" danger :disabled="(user.isModerator && !$i.isAdmin) || user.isAdmin"><Fa :icon="faTrashAlt"/> {{ $ts.deleteAllFiles }}</MkButton>
-				<MkButton full @click="deleteAccount" danger :disabled="user.isModerator || user.isAdmin"><Fa :icon="faTrashAlt"/> {{ $ts.deleteAccount }}</MkButton>
+				<MkButton full @click="deleteAccount" danger :disabled="!$i.isAdmin || user.isModerator || user.isAdmin"><Fa :icon="faTrashAlt"/> {{ $ts.deleteAccount }}</MkButton>
 			</div>
 		</div>
 		<div class="_section">
@@ -75,6 +76,7 @@ import MkSwitch from '@/components/ui/switch.vue';
 import GpVerified from '@/components/verified.vue';
 import XModalWindow from '@/components/ui/modal-window.vue';
 import FormPagination from '@/components/form/pagination.vue';
+import FormLink from '@/components/form/link.vue';
 import Progress from '@/scripts/loading';
 import { acct, userPage } from '../../filters/user';
 import * as os from '@/os';
@@ -87,6 +89,7 @@ export default defineComponent({
 		GpVerified,
 		XModalWindow,
 		FormPagination,
+		FormLink,
 	},
 
 	props: {
@@ -275,7 +278,7 @@ export default defineComponent({
 			await this.refreshUser();
 		},
 
-		acct
+		acct, userPage
 	}
 });
 </script>

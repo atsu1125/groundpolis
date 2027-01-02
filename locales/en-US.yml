@@ -894,6 +894,7 @@ showTickerSoftwareName: "Show Software Name on instance ticker"
 preferTickerSoftwareColor: "Prefer Software Color on instance ticker"
 typeToConfirm: "Please enter {x} to confirm"
 rateLimitExceeded: "Rate limit exceeded"
+info: "About"
 
 _template:
   edit: "Edit Template..."
